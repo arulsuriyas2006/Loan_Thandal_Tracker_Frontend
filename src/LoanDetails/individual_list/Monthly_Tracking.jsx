@@ -17,7 +17,10 @@ function Monthly_Tracking(props){
             console.log("installments")
            const res = await axios.get(`https://loan-thandal-tracker-backend.onrender.com/loan/getinstallments/${loan._id}`,{withCredentials:true});
            console.log("after get details")
-           setInstallmentDetails(res.data.installments)
+           const sortedInstallments = [...res.data.installments].sort(
+                    (a, b) => new Date(a.dueDate) - new Date(b.dueDate)
+            );
+           setInstallmentDetails(sortedInstallments)
           }catch(err){
             if(err.response?.status==401){
              navigate("/login")       
