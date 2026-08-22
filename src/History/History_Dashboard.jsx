@@ -52,7 +52,7 @@ if(loading){
             <h1 className="text-gray-700">Your complete record of Transaction</h1>
          </div>
         {   history.length>0?(
-            Object.entries(groupedHistory).map(
+            Object.entries(groupedHistory).sort(([monthA],[monthB])=>{return new Date(monthB)-new Date(monthA)}).map(
                 ([month,records])=>(
                     <Monthly_Record key={month} month={month} records={records}/>
                 )
