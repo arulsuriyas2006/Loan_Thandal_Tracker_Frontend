@@ -6,7 +6,7 @@ import {toast} from "react-toastify"
 import axios from "axios"
 import { useNavigate } from "react-router-dom";
 function Monthly_Tracking(props){
-  const {loan,id} = props;
+  const {loan,id,refeshLoanDetails} = props;
   const [loading,setLoading] = useState(true);
   const navigate = useNavigate()
   const [filter,setFilter]=useState("all")
@@ -47,7 +47,8 @@ function Monthly_Tracking(props){
         )
         console.log(res);
         toast.success("All installments marked as paid!");
-        await getInstallments();
+        // await getInstallments();
+        await refeshLoanDetails();
       }catch(err){
         console.log(err);
         toast.error(err.response?.data?.message || "unable to update installments")
@@ -107,7 +108,7 @@ function Monthly_Tracking(props){
 </div>
         {
           filteredInstallments.map((item)=>(
-            <Month key={item._id} ln={item}/>
+            <Month key={item._id} ln={item} />
           ))
         }
 

@@ -54,7 +54,7 @@ return (
         {/* Right Side */}
         <div className="lg:col-span-2">
           <Emi_Details loan={LoanDetails} />
-          <Monthly_Tracking loan={LoanDetails} id={id} />
+          <Monthly_Tracking loan={LoanDetails} id={id} refeshLoanDetails={getLoan} />
         </div>
 
       </div>
