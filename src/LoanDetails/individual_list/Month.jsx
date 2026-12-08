@@ -8,7 +8,7 @@ function Month(props){
     const {ln} =props;
     
     const [showModal,setshowModal]=useState(false)
-    console.log(ln)
+    // console.log(ln)
     const date = ln.dueDate;
     const d= new Date(date)
 

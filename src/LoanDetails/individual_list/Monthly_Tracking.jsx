@@ -1,4 +1,4 @@
-import { Filter, SlidersHorizontal } from "lucide-react";
+import { CheckCheckIcon, CheckIcon, Filter, SlidersHorizontal } from "lucide-react";
 import Month from "./Month";
 import { useState } from "react";
 import { useEffect } from "react";
@@ -12,6 +12,7 @@ function Monthly_Tracking(props){
   const [filter,setFilter]=useState("all")
   console.log(id)
       const [InstallmentDetails,setInstallmentDetails]=useState([])
+      const [updating,setUpdating] =useState(false);
       const getInstallments = async()=>{
           try{
             console.log("installments")
@@ -31,7 +32,32 @@ function Monthly_Tracking(props){
       setLoading(false);
     }
       }
-      console.log(InstallmentDetails);
+
+    const handlemarkallpaid = async()=>{
+      try{
+        setUpdating(true);
+        console.log("frontend")
+        const res =await axios.put(`https://loan-thandal-tracker-backend.onrender.com/loan/mark-all-paid/${loan._id}`,
+          {
+            paidDate:new Date()
+          },
+          {
+            withCredentials:true
+          }
+        )
+        console.log(res);
+        toast.success("All installments marked as paid!");
+        await getInstallments();
+      }catch(err){
+        console.log(err);
+        toast.error(err.response?.data?.message || "unable to update installments")
+      }
+      finally{
+        setUpdating(false)
+      }
+    }
+
+      // console.log(InstallmentDetails);
       useEffect(()=>{
         if(loan._id){
           getInstallments();
@@ -59,13 +85,17 @@ function Monthly_Tracking(props){
     }
     return(
         <div className="mt-6 bg-white rounded-2xl shadow-lg p-5">
-<div className="flex flex-col md:flex-row md:justify-between md:items-center mb-5">
-  <h1 className="text-2xl font-bold">
+<div className="flex  md:flex-row md:justify-between md:items-center mb-5">
+  <div className="flex items-center">
+  <h1 className="text-md font-bold">
     Monthly Tracking
   </h1>
-
+  {InstallmentDetails.some(item=>!item.paid) &&(
+    <button onClick={handlemarkallpaid} disabled={updating} className="flex font-bold bg-blue-700 text-white text-sm rounded-lg px-3 py-1 items-center lg:px-4 lg:py-2 lg:text-base transition hover:bg-blue-800 cursor-pointer lg:ml-46 mr-1 disabled:opacity-50"><CheckCheckIcon className="mr-1"/>{updating?"Updating":"Mark All as Paid"}</button>)}
+</div>
+<div className="">
   <select
-    className="border border-gray-300 bg-white rounded-xl px-4 py-2 mt-3 md:mt-0"
+    className="border border-gray-300 bg-white rounded-xl text-center w-full py-3 lg:py-2 "
     value={filter}
     onChange={(e)=>setFilter(e.target.value)}
   >
@@ -73,6 +103,7 @@ function Monthly_Tracking(props){
     <option value="paid">Paid</option>
     <option value="unpaid">Pending</option>
   </select>
+  </div>
 </div>
         {
           filteredInstallments.map((item)=>(
