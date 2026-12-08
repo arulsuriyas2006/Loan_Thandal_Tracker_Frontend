@@ -5,7 +5,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 function Month(props){
     const navigate = useNavigate()
-    const {ln} =props;
+    const {ln,getInstallments} =props;
     
     const [showModal,setshowModal]=useState(false)
     // console.log(ln)
@@ -17,9 +17,7 @@ function Month(props){
             const res = await axios.put(`https://loan-thandal-tracker-backend.onrender.com/loan/markpaid/${ln._id}`,{},{withCredentials:true});
             setshowModal(false);
             toast.success("successfully updated")
-            setTimeout(()=>{
-                window.location.reload();
-            },2000)
+            await getInstallments();
         }catch(err){
             if(err.response?.status==401){
                 navigate("/login")

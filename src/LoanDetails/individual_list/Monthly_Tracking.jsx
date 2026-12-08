@@ -108,7 +108,7 @@ function Monthly_Tracking(props){
 </div>
         {
           filteredInstallments.map((item)=>(
-            <Month key={item._id} ln={item} />
+            <Month key={item._id} ln={item} getInstallments={getInstallments} />
           ))
         }
 
