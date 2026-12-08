@@ -47,7 +47,6 @@ function Monthly_Tracking(props){
         )
         console.log(res);
         toast.success("All installments marked as paid!");
-        // await getInstallments();
         await refeshLoanDetails();
       }catch(err){
         console.log(err);
@@ -108,7 +107,7 @@ function Monthly_Tracking(props){
 </div>
         {
           filteredInstallments.map((item)=>(
-            <Month key={item._id} ln={item} getInstallments={getInstallments} />
+            <Month key={item._id} ln={item} refeshLoanDetails={refeshLoanDetails} />
           ))
         }
 
