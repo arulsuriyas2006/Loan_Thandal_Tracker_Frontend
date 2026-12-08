@@ -86,7 +86,7 @@ function Monthly_Tracking(props){
     return(
         <div className="mt-6 bg-white rounded-2xl shadow-lg p-5">
 <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-5 gap-3 md:gap-0">
-  <div className="flex items-center justify-between gap-2 lg:gap-45">
+  <div className="flex items-center justify-between gap-2 lg:gap-70">
   <h1 className="text-md font-bold whitespace-nowrap">
     Monthly Tracking
   </h1>
