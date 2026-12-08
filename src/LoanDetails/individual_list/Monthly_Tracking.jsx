@@ -85,17 +85,16 @@ function Monthly_Tracking(props){
     }
     return(
         <div className="mt-6 bg-white rounded-2xl shadow-lg p-5">
-<div className="flex  md:flex-row md:justify-between md:items-center mb-5">
-  <div className="flex items-center">
-  <h1 className="text-md font-bold">
+<div className="flex flex-col md:flex-row md:justify-between md:items-center mb-5 gap-3 md:gap-0">
+  <div className="flex items-center justify-between gap-2 lg:gap-45">
+  <h1 className="text-md font-bold whitespace-nowrap">
     Monthly Tracking
   </h1>
   {InstallmentDetails.some(item=>!item.paid) &&(
-    <button onClick={handlemarkallpaid} disabled={updating} className="flex font-bold bg-blue-700 text-white text-sm rounded-lg px-3 py-1 items-center lg:px-4 lg:py-2 lg:text-base transition hover:bg-blue-800 cursor-pointer lg:ml-46 mr-1 disabled:opacity-50"><CheckCheckIcon className="mr-1"/>{updating?"Updating":"Mark All as Paid"}</button>)}
-</div>
-<div className="">
+    <button onClick={handlemarkallpaid} disabled={updating} className="flex font-bold bg-blue-700 text-white text-xs sm:text-sm rounded-lg px-2 sm:px-3 py-2 items-center lg:px-4  lg:text-base transition hover:bg-blue-800 cursor-pointer disabled:opacity-50"><CheckCheckIcon className="mr-1"/>{updating?"Updating":"Mark All as Paid"}</button>)}
+  </div>
   <select
-    className="border border-gray-300 bg-white rounded-xl text-center w-full py-3 lg:py-2 "
+    className="border whitespace-nowrap border-gray-300 bg-white rounded-xl text-center w-full md:w-auto py-1 lg:py-2 "
     value={filter}
     onChange={(e)=>setFilter(e.target.value)}
   >
@@ -104,13 +103,13 @@ function Monthly_Tracking(props){
     <option value="unpaid">Pending</option>
   </select>
   </div>
-</div>
         {
           filteredInstallments.map((item)=>(
             <Month key={item._id} ln={item} refeshLoanDetails={refeshLoanDetails} />
           ))
         }
 
+        
         </div>
     )
 }
